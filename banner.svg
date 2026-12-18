@@ -1,0 +1,306 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050814" />
+      <stop offset="50%" stop-color="#070B18" />
+      <stop offset="100%" stop-color="#0B0F24" />
+    </linearGradient>
+
+    <!-- Text Gradient -->
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E8EEFF" />
+      <stop offset="50%" stop-color="#22E1FF" />
+      <stop offset="100%" stop-color="#8B5CFF" />
+    </linearGradient>
+
+    <!-- Floor Neon Line -->
+    <linearGradient id="floorGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22E1FF" stop-opacity="0.1" />
+      <stop offset="50%" stop-color="#22E1FF" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#8B5CFF" stop-opacity="0.2" />
+    </linearGradient>
+
+    <!-- Aurora Blobs -->
+    <radialGradient id="cyanGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#22E1FF" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#22E1FF" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="violetGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#8B5CFF" stop-opacity="0.30" />
+      <stop offset="100%" stop-color="#8B5CFF" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Subtle Grid Pattern -->
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#E8EEFF" stroke-opacity="0.045" stroke-width="1" />
+    </pattern>
+
+    <!-- Glow Filter -->
+    <filter id="neonGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="softBlur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="24" />
+    </filter>
+  </defs>
+
+  <style>
+    .aurora-left {
+      animation: driftLeft 12s ease-in-out infinite alternate;
+      transform-origin: center;
+    }
+    .aurora-right {
+      animation: driftRight 14s ease-in-out infinite alternate;
+      transform-origin: center;
+    }
+    @keyframes driftLeft {
+      0% { transform: translate(0px, 0px) scale(1); }
+      100% { transform: translate(90px, 35px) scale(1.18); }
+    }
+    @keyframes driftRight {
+      0% { transform: translate(0px, 0px) scale(1); }
+      100% { transform: translate(-110px, -25px) scale(1.15); }
+    }
+
+    .star {
+      fill: #E8EEFF;
+      animation: twinkle 3.2s ease-in-out infinite alternate;
+    }
+    .s2 { animation-delay: 0.7s; animation-duration: 2.6s; }
+    .s3 { animation-delay: 1.4s; animation-duration: 3.8s; }
+    .s4 { animation-delay: 2.1s; animation-duration: 2.9s; }
+    @keyframes twinkle {
+      0% { opacity: 0.15; }
+      100% { opacity: 0.95; }
+    }
+
+    .meteor-1 {
+      animation: shoot 7s linear infinite;
+      opacity: 0;
+    }
+    .meteor-2 {
+      animation: shoot 9s linear infinite 3.5s;
+      opacity: 0;
+    }
+    @keyframes shoot {
+      0% { transform: translate(-120px, -60px); opacity: 0; }
+      4% { opacity: 0.95; }
+      18% { transform: translate(520px, 180px); opacity: 0; }
+      100% { opacity: 0; }
+    }
+
+    /* Cat strolling left -> right across banner */
+    .cat-walk-path {
+      animation: walkAcross 14s linear infinite;
+    }
+    @keyframes walkAcross {
+      0% { transform: translateX(-110px); }
+      100% { transform: translateX(1260px); }
+    }
+
+    .cat-bob {
+      animation: bob 0.5s ease-in-out infinite alternate;
+    }
+    @keyframes bob {
+      0% { transform: translateY(0px); }
+      100% { transform: translateY(-2.5px); }
+    }
+
+    .leg-a {
+      transform-box: fill-box;
+      transform-origin: top center;
+      animation: stepA 0.5s ease-in-out infinite alternate;
+    }
+    .leg-b {
+      transform-box: fill-box;
+      transform-origin: top center;
+      animation: stepB 0.5s ease-in-out infinite alternate;
+    }
+    @keyframes stepA {
+      0% { transform: rotate(-22deg); }
+      100% { transform: rotate(22deg); }
+    }
+    @keyframes stepB {
+      0% { transform: rotate(22deg); }
+      100% { transform: rotate(-22deg); }
+    }
+
+    .tail {
+      transform-box: fill-box;
+      transform-origin: bottom right;
+      animation: wag 0.8s ease-in-out infinite alternate;
+    }
+    @keyframes wag {
+      0% { transform: rotate(-10deg); }
+      100% { transform: rotate(16deg); }
+    }
+
+    .eye-blink {
+      animation: blink 4.5s infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    @keyframes blink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.1); }
+    }
+
+    /* Falling snow layers */
+    .snow {
+      fill: #E8EEFF;
+      animation: snowfall linear infinite;
+    }
+    .snow-fast { animation-duration: 5.5s; opacity: 0.85; }
+    .snow-med { animation-duration: 8.5s; opacity: 0.65; }
+    .snow-slow { animation-duration: 12s; opacity: 0.45; }
+    .snow-d1 { animation-delay: -0.8s; }
+    .snow-d2 { animation-delay: -2.1s; }
+    .snow-d3 { animation-delay: -3.7s; }
+    .snow-d4 { animation-delay: -5.2s; }
+    .snow-d5 { animation-delay: -6.9s; }
+    .snow-d6 { animation-delay: -8.4s; }
+    @keyframes snowfall {
+      0% { transform: translate(0px, -20px); opacity: 0; }
+      10% { opacity: 0.85; }
+      50% { transform: translate(18px, 160px); }
+      90% { opacity: 0.7; }
+      100% { transform: translate(-10px, 340px); opacity: 0; }
+    }
+  </style>
+
+  <!-- Base Layer -->
+  <rect width="1200" height="320" rx="18" fill="url(#bgGrad)" />
+  <rect width="1200" height="320" rx="18" fill="url(#grid)" />
+
+  <!-- Drifting Aurora Background Effects -->
+  <g filter="url(#softBlur)">
+    <circle class="aurora-left" cx="220" cy="80" r="210" fill="url(#cyanGlow)" />
+    <circle class="aurora-right" cx="980" cy="220" r="240" fill="url(#violetGlow)" />
+  </g>
+
+  <!-- Twinkling Starfield -->
+  <g>
+    <circle class="star" cx="95" cy="48" r="1.6" />
+    <circle class="star s2" cx="210" cy="130" r="1.2" />
+    <circle class="star s3" cx="340" cy="42" r="1.8" />
+    <circle class="star s4" cx="470" cy="88" r="1.1" />
+    <circle class="star" cx="620" cy="36" r="1.5" />
+    <circle class="star s2" cx="760" cy="72" r="1.3" />
+    <circle class="star s3" cx="890" cy="45" r="2.0" />
+    <circle class="star s4" cx="1040" cy="95" r="1.4" />
+    <circle class="star" cx="1125" cy="52" r="1.7" />
+    <circle class="star s2" cx="160" cy="215" r="1.4" />
+    <circle class="star s3" cx="1010" cy="185" r="1.5" />
+    <circle class="star s4" cx="835" cy="210" r="1.2" />
+    <circle class="star" cx="285" cy="240" r="1.3" />
+  </g>
+
+  <!-- Shooting Stars -->
+  <g>
+    <line class="meteor-1" x1="120" y1="30" x2="210" y2="62" stroke="#22E1FF" stroke-width="2" stroke-linecap="round" />
+    <line class="meteor-2" x1="650" y1="10" x2="730" y2="40" stroke="#8B5CFF" stroke-width="2" stroke-linecap="round" />
+  </g>
+
+  <!-- Falling Snow Effect (Multi-depth layers) -->
+  <g>
+    <circle class="snow snow-fast snow-d1" cx="70" cy="0" r="2.2" />
+    <circle class="snow snow-med snow-d2" cx="145" cy="0" r="1.6" />
+    <circle class="snow snow-slow snow-d3" cx="215" cy="0" r="1.3" />
+    <circle class="snow snow-fast snow-d4" cx="290" cy="0" r="2.4" />
+    <circle class="snow snow-med snow-d5" cx="365" cy="0" r="1.5" />
+    <circle class="snow snow-slow snow-d6" cx="430" cy="0" r="1.2" />
+    <circle class="snow snow-fast snow-d2" cx="510" cy="0" r="2.1" />
+    <circle class="snow snow-med snow-d4" cx="585" cy="0" r="1.7" />
+    <circle class="snow snow-slow snow-d1" cx="655" cy="0" r="1.3" />
+    <circle class="snow snow-fast snow-d5" cx="730" cy="0" r="2.3" />
+    <circle class="snow snow-med snow-d3" cx="810" cy="0" r="1.6" />
+    <circle class="snow snow-slow snow-d6" cx="880" cy="0" r="1.2" />
+    <circle class="snow snow-fast snow-d1" cx="955" cy="0" r="2.2" />
+    <circle class="snow snow-med snow-d5" cx="1030" cy="0" r="1.5" />
+    <circle class="snow snow-slow snow-d2" cx="1105" cy="0" r="1.4" />
+    <circle class="snow snow-fast snow-d3" cx="115" cy="0" r="1.8" />
+    <circle class="snow snow-med snow-d6" cx="255" cy="0" r="2.0" />
+    <circle class="snow snow-slow snow-d4" cx="395" cy="0" r="1.6" />
+    <circle class="snow snow-fast snow-d6" cx="545" cy="0" r="2.0" />
+    <circle class="snow snow-med snow-d1" cx="695" cy="0" r="1.8" />
+    <circle class="snow snow-slow snow-d5" cx="845" cy="0" r="1.5" />
+    <circle class="snow snow-fast snow-d2" cx="995" cy="0" r="2.1" />
+    <circle class="snow snow-med snow-d3" cx="1145" cy="0" r="1.7" />
+    <circle class="snow snow-slow snow-d4" cx="175" cy="0" r="1.4" />
+    <circle class="snow snow-fast snow-d5" cx="470" cy="0" r="1.9" />
+    <circle class="snow snow-med snow-d2" cx="775" cy="0" r="2.0" />
+    <circle class="snow snow-slow snow-d1" cx="1065" cy="0" r="1.3" />
+  </g>
+
+  <!-- Border Frame -->
+  <rect x="1" y="1" width="1198" height="318" rx="18" fill="none" stroke="#22E1FF" stroke-opacity="0.22" stroke-width="1.5" />
+
+  <!-- Subtle Status Pill -->
+  <g transform="translate(505, 58)">
+    <rect width="190" height="28" rx="14" fill="rgba(255,255,255,0.05)" stroke="#22E1FF" stroke-opacity="0.35" stroke-width="1" />
+    <circle cx="18" cy="14" r="4" fill="#3DF5A7" filter="url(#neonGlow)" />
+    <text x="32" y="18" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" fill="#E8EEFF" letter-spacing="1.6">
+      SYSTEM ONLINE
+    </text>
+  </g>
+
+  <!-- Main Heading & Subtitle -->
+  <text x="600" y="152" text-anchor="middle" font-family="'Sora', 'Segoe UI', system-ui, sans-serif" font-size="56" font-weight="700" fill="url(#titleGrad)" letter-spacing="-1.5">
+    Abhishek Pati
+  </text>
+  <text x="600" y="192" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="16" fill="#8A97B8" letter-spacing="1.8">
+    FULL-STACK DEVELOPER  •  MERN  •  SECURITY  •  PLAYWRIGHT
+  </text>
+
+  <!-- Neon Floor Line where the Cat walks -->
+  <line x1="60" y1="278" x2="1140" y2="278" stroke="url(#floorGrad)" stroke-width="2" filter="url(#neonGlow)" />
+
+  <!-- Animated Walking Cyber Cat -->
+  <g class="cat-walk-path">
+    <g transform="translate(0, 224)">
+      <!-- Shadow under cat -->
+      <ellipse cx="42" cy="54" rx="22" ry="3.5" fill="#22E1FF" opacity="0.22" />
+
+      <g class="cat-bob">
+        <!-- Wagging Tail -->
+        <path class="tail" d="M 18 32 Q 2 22 6 8 Q 9 2 13 6" fill="none" stroke="#22E1FF" stroke-width="4.5" stroke-linecap="round" filter="url(#neonGlow)" />
+
+        <!-- Back Legs -->
+        <rect class="leg-b" x="22" y="39" width="5" height="14" rx="2.5" fill="#6F4BFF" />
+        <rect class="leg-a" x="49" y="39" width="5" height="14" rx="2.5" fill="#6F4BFF" />
+
+        <!-- Body -->
+        <rect x="18" y="24" width="42" height="20" rx="10" fill="#141C38" stroke="#22E1FF" stroke-width="1.8" />
+
+        <!-- Front Legs -->
+        <rect class="leg-a" x="24" y="40" width="5.5" height="14" rx="2.75" fill="#22E1FF" />
+        <rect class="leg-b" x="51" y="40" width="5.5" height="14" rx="2.75" fill="#22E1FF" />
+
+        <!-- Head -->
+        <circle cx="62" cy="21" r="13.5" fill="#141C38" stroke="#22E1FF" stroke-width="1.8" />
+
+        <!-- Ears -->
+        <polygon points="52,13 54,2 62,10" fill="#141C38" stroke="#22E1FF" stroke-width="1.6" stroke-linejoin="round" />
+        <polygon points="62,10 69,1 72,13" fill="#141C38" stroke="#22E1FF" stroke-width="1.6" stroke-linejoin="round" />
+        <polygon points="54.5,11 55.5,5.5 59.5,10" fill="#8B5CFF" opacity="0.85" />
+        <polygon points="64.5,10 68,5 70,11" fill="#8B5CFF" opacity="0.85" />
+
+        <!-- Glowing Eyes -->
+        <ellipse class="eye-blink" cx="61" cy="20" rx="2.1" ry="2.6" fill="#3DF5A7" filter="url(#neonGlow)" />
+        <ellipse class="eye-blink" cx="69" cy="20" rx="2.1" ry="2.6" fill="#3DF5A7" filter="url(#neonGlow)" />
+
+        <!-- Tiny Nose & Collar -->
+        <circle cx="66.5" cy="24.5" r="1.3" fill="#FF5D73" />
+        <rect x="52" y="30" width="13" height="2.8" rx="1.4" fill="#8B5CFF" />
+        <circle cx="62" cy="33" r="2.2" fill="#FFB84D" filter="url(#neonGlow)" />
+      </g>
+    </g>
+  </g>
+</svg>
